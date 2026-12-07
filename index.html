@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b4232f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ベトナム語会話">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>ベトナム語会話</title>
+<style>
+:root{--red:#b4232f;--bg:#f6f4f1;--card:#fff;--ink:#242424;--muted:#686868}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",Meiryo,sans-serif}
+header{background:var(--red);color:white;padding:calc(15px + env(safe-area-inset-top)) 16px 17px}
+h1{font-size:21px;margin:0 0 4px}.sub{font-size:12px;opacity:.9}
+main{max-width:680px;margin:auto;padding:14px 13px calc(28px + env(safe-area-inset-bottom))}
+.note{background:#fff5d9;border:1px solid #efd78a;border-radius:12px;padding:11px 12px;font-size:13px;line-height:1.55;margin-bottom:13px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:15px}
+.cat{border:1px solid #ddd;background:white;border-radius:12px;padding:12px 5px;font-size:14px;font-weight:700;color:#333}
+.cat.active{background:#fde8e9;border:2px solid var(--red);color:#8e1822;padding:11px 4px}
+.sectionline{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 9px;font-size:13px;color:var(--muted)}
+.phrase{background:var(--card);border:1px solid #e6e2de;border-radius:14px;padding:13px;margin-bottom:10px;box-shadow:0 1px 2px #00000008}
+.ja{font-size:13px;color:var(--muted)}.vi{font-size:21px;font-weight:750;line-height:1.4;margin:5px 0}.kana{font-size:13px;color:var(--muted)}
+.actions{display:flex;gap:8px;margin-top:11px}.btn{border:1px solid #ddd;background:white;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:650;color:#222}
+.btn.primary{background:var(--red);border-color:var(--red);color:white;flex:1}
+#show{display:none;position:fixed;inset:0;background:#fff;z-index:5;padding:calc(25px + env(safe-area-inset-top)) 20px calc(25px + env(safe-area-inset-bottom));align-items:center;justify-content:center;flex-direction:column;text-align:center}
+#show .hint{font-size:14px;color:#666;margin-bottom:28px}#bigvi{font-size:clamp(30px,8vw,48px);font-weight:800;line-height:1.4;overflow-wrap:anywhere}#bigja{font-size:22px;margin-top:22px}#bigkana{font-size:15px;color:#666;margin-top:12px}
+.showactions{display:flex;gap:10px;margin-top:34px}.showactions button{font-size:17px;padding:13px 20px}
+footer{font-size:12px;color:#777;line-height:1.6;padding:8px 3px}
+button{cursor:pointer;touch-action:manipulation}
+</style>
+</head>
+<body>
+<header><h1>🇻🇳 ベトナム語会話</h1><div class="sub">旅行で使える簡単フレーズ・ハノイなど北部の発音を想定</div></header>
+<main>
+<div class="note">🔊「聞く」でベトナム語を読み上げます。「相手に見せる」で大きな文字を表示できます。音声はiPhoneにベトナム語音声がある場合に利用できます。</div>
+<nav class="categories" id="categories" aria-label="会話カテゴリー"></nav>
+<div class="sectionline"><strong id="categoryTitle">基本</strong><span id="phraseCount"></span></div>
+<section id="phrases"></section>
+<footer>カタカナは発音の目安です。ベトナム語には声調があります。音声が出ない場合は、iPhoneの消音モード・音量・読み上げ音声の設定を確認してください。緊急時は現地の係員やホテルにも助けを求めてください。</footer>
+</main>
+<section id="show" role="dialog" aria-modal="true" aria-label="相手に見せるフレーズ">
+ <div class="hint">この画面を相手に見せてください</div>
+ <div id="bigvi"></div><div id="bigja"></div><div id="bigkana"></div>
+ <div class="showactions"><button class="btn primary" id="speakBig">🔊 発音</button><button class="btn" id="closeBig">閉じる</button></div>
+</section>
+<script>
+const data={
+"基本":[
+["Xin chào","シン チャオ","こんにちは"],["Cảm ơn","カム オン","ありがとう"],["Xin lỗi","シン ロイ","すみません"],["Vâng","ヴァン","はい（丁寧）"],["Không","コン","いいえ"],["Không sao","コン サオ","大丈夫です"],["Tôi không hiểu","トイ コン ヒエウ","分かりません"],["Bạn nói tiếng Anh được không?","バン ノイ ティエン アイン ドゥオック コン","英語を話せますか？"],["Xin nói chậm hơn","シン ノイ チャム ホン","ゆっくり話してください"],["Tạm biệt","タム ビエット","さようなら"]],
+"食事":[
+["Cho tôi cái này","チョー トイ カイ ナイ","これをください"],["Cho tôi một cái","チョー トイ モッ カイ","1つください"],["Không cay","コン カイ","辛くしないでください"],["Làm ơn đừng cho rau mùi","ラム オン ドゥン チョー ザウ ムイ","パクチーを抜いてください"],["Không đường","コン ドゥオン","砂糖なしで"],["Không đá","コン ダー","氷なしで"],["Nước lọc","ヌオック ロック","水をください"],["Ngon quá","ンゴン クア","とてもおいしい"],["Tính tiền","ティン ティエン","お会計お願いします"],["Có thực đơn không?","コー トゥック ドン コン","メニューはありますか？"]],
+"買い物":[
+["Bao nhiêu tiền?","バオ ニエウ ティエン","いくらですか？"],["Đắt quá","ダッ クア","高すぎます"],["Giảm giá được không?","ザム ザー ドゥオック コン","安くできますか？"],["Tôi lấy cái này","トイ ライ カイ ナイ","これを買います"],["Không, cảm ơn","コン カム オン","いいえ、結構です"],["Cho tôi xem","チョー トイ セム","見せてください"]],
+"移動":[
+["Đến đây","デン ダイ","ここまでお願いします"],["Đưa tôi đến sân bay","ドゥア トイ デン サン バイ","空港まで連れて行ってください"],["Ở đâu?","オー ダウ","どこですか？"],["Nhà vệ sinh ở đâu?","ニャー ヴェ シン オー ダウ","トイレはどこですか？"],["Dừng ở đây","ズン オー ダイ","ここで止めてください"],["Bao lâu?","バオ ラウ","どのくらい時間がかかりますか？"],["Tôi muốn đi đến đây","トイ ムオン ディー デン ダイ","ここに行きたいです"]],
+"ホテル":[
+["Tôi đã đặt phòng","トイ ダー ダッ フォン","予約しています"],["Tên tôi là ...","テン トイ ラー","私の名前は…です"],["Cho tôi nhận phòng","チョー トイ ニャン フォン","チェックインお願いします"],["Mật khẩu Wi-Fi là gì?","マッ カウ ワイファイ ラー ジー","Wi-Fiのパスワードは？"],["Cho tôi thêm khăn","チョー トイ テム カン","タオルを追加してください"],["Tôi muốn trả phòng","トイ ムオン チャー フォン","チェックアウトしたいです"]],
+"緊急":[
+["Giúp tôi với!","ズップ トイ ヴォイ","助けてください！"],["Gọi cảnh sát","ゴイ カイン サット","警察を呼んでください"],["Gọi xe cấp cứu","ゴイ セー カップ クー","救急車を呼んでください"],["Tôi bị mất hộ chiếu","トイ ビー マット ホー チエウ","パスポートをなくしました"],["Tôi cần bác sĩ","トイ カン バック シー","医者が必要です"],["Tôi bị lạc","トイ ビー ラック","道に迷いました"]]
+};
+const cats=Object.keys(data);let current="基本",selected=null;
+const nav=document.getElementById("categories"),list=document.getElementById("phrases");
+function speak(text){
+ if(!("speechSynthesis" in window)){alert("このブラウザでは音声読み上げに対応していません。");return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="vi-VN";u.rate=.82;
+ const voices=speechSynthesis.getVoices();const v=voices.find(x=>x.lang.toLowerCase().startsWith("vi"));
+ if(v)u.voice=v;speechSynthesis.speak(u);
+}
+function render(){
+ nav.innerHTML="";
+ cats.forEach(c=>{const b=document.createElement("button");b.className="cat"+(c===current?" active":"");b.textContent=c;b.onclick=()=>{current=c;render()};nav.append(b)});
+ list.innerHTML="";document.getElementById("categoryTitle").textContent=current;
+ document.getElementById("phraseCount").textContent=data[current].length+" フレーズ";
+ data[current].forEach(p=>{
+  const card=document.createElement("article");card.className="phrase";
+  const ja=document.createElement("div");ja.className="ja";ja.textContent=p[2];
+  const vi=document.createElement("div");vi.className="vi";vi.textContent=p[0];
+  const kana=document.createElement("div");kana.className="kana";kana.textContent="発音："+p[1];
+  const actions=document.createElement("div");actions.className="actions";
+  const play=document.createElement("button");play.className="btn";play.textContent="🔊 聞く";play.onclick=()=>speak(p[0]);
+  const show=document.createElement("button");show.className="btn primary";show.textContent="📱 相手に見せる";show.onclick=()=>openShow(p);
+  actions.append(play,show);card.append(ja,vi,kana,actions);list.append(card);
+ });
+}
+function openShow(p){selected=p;document.getElementById("bigvi").textContent=p[0];document.getElementById("bigja").textContent=p[2];document.getElementById("bigkana").textContent="発音："+p[1];document.getElementById("show").style.display="flex"}
+document.getElementById("closeBig").onclick=()=>document.getElementById("show").style.display="none";
+document.getElementById("speakBig").onclick=()=>{if(selected)speak(selected[0])};
+if("speechSynthesis" in window)speechSynthesis.getVoices();
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
